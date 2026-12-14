@@ -1,51 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" font-family="'Noto Sans Thai','Sarabun','Segoe UI',Tahoma,sans-serif">
-  <title>SDLC loop: six stages and their handoff files</title>
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M2 1L8 5L2 9" fill="none" stroke="#878787" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-  <rect x="0" y="0" width="720" height="560" rx="16" fill="#FFFFFF"/>
-  <g font-size="15" text-anchor="middle">
-    <rect x="80" y="30" width="200" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
-    <text x="180" y="54" fill="#3C3489" font-weight="600">1 Plan</text><text x="180" y="74" fill="#534AB7" font-size="12">วางแผน</text>
-    <rect x="80" y="110" width="200" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
-    <text x="180" y="134" fill="#3C3489" font-weight="600">2 Design</text><text x="180" y="154" fill="#534AB7" font-size="12">ออกแบบ</text>
-    <rect x="80" y="190" width="200" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
-    <text x="180" y="214" fill="#3C3489" font-weight="600">3 Code</text><text x="180" y="234" fill="#534AB7" font-size="12">เขียนโค้ด</text>
-    <rect x="80" y="270" width="200" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
-    <text x="180" y="294" fill="#3C3489" font-weight="600">4 Test</text><text x="180" y="314" fill="#534AB7" font-size="12">ทดสอบ</text>
-    <rect x="80" y="350" width="200" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
-    <text x="180" y="374" fill="#3C3489" font-weight="600">5 Deploy</text><text x="180" y="394" fill="#534AB7" font-size="12">ดีพลอย</text>
-    <rect x="80" y="430" width="200" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
-    <text x="180" y="454" fill="#3C3489" font-weight="600">6 Monitor</text><text x="180" y="474" fill="#534AB7" font-size="12">ดูแลระบบ</text>
-
-    <rect x="340" y="30" width="350" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
-    <text x="515" y="54" fill="#085041" font-weight="600" font-family="ui-monospace,Menlo,Consolas,monospace">intent.md → spec.md</text><text x="515" y="74" fill="#0F6E56" font-size="12">อยากได้อะไร ทำไม ติดอะไร · PO อนุมัติ</text>
-    <rect x="340" y="110" width="350" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
-    <text x="515" y="134" fill="#085041" font-weight="600" font-family="ui-monospace,Menlo,Consolas,monospace">plan.md</text><text x="515" y="154" fill="#0F6E56" font-size="12">แก้ไฟล์ไหน เทสอะไร · คนรีวิวก่อนเขียนโค้ด</text>
-    <rect x="340" y="190" width="350" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
-    <text x="515" y="214" fill="#085041" font-weight="600" font-family="ui-monospace,Menlo,Consolas,monospace">CLAUDE.md + hooks</text><text x="515" y="234" fill="#0F6E56" font-size="12">ผิดเรื่องเดิม 2 ครั้ง ให้จดเป็นกฎ</text>
-    <rect x="340" y="270" width="350" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="0.8"/>
-    <text x="515" y="294" fill="#2C2C2C" font-weight="600">Tests + build ผ่าน</text><text x="515" y="314" fill="#5E5E5E" font-size="12">แก้บั๊ก: เขียนเทสที่เฟลก่อน แล้วล็อกไว้</text>
-    <rect x="340" y="350" width="350" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="0.8"/>
-    <text x="515" y="374" fill="#2C2C2C" font-weight="600">Pull request</text><text x="515" y="394" fill="#5E5E5E" font-size="12">AI รีวิวเทียบ spec · คนตัดสินเจตนาและความเสี่ยง</text>
-    <rect x="340" y="430" width="350" height="56" rx="8" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="0.8"/>
-    <text x="515" y="454" fill="#2C2C2C" font-weight="600">Monitoring script</text><text x="515" y="474" fill="#5E5E5E" font-size="12">เพี้ยนนิดแค่จด · เพี้ยนมากเรียก Claude วิเคราะห์</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="620" viewBox="0 0 720 620" font-family="'Sarabun','Noto Sans Thai','Leelawadee UI','Thonburi',Tahoma,sans-serif">
+  <title>SDLC loop: วางแผน ออกแบบ เขียนโค้ด เทส deploy ดูแลระบบ วนกลับ โดยทุกขั้น commit ลง git</title>
+  <rect width="720" height="620" rx="18" fill="#FBF7EF"/>
+  <g fill="none" stroke="#5E5E5E" stroke-width="1.4">
+    <path d="M436.5 115.2 A200 200 0 0 1 510.9 168.8"/><path d="M501.0 165.5 L510.9 168.8 L509.1 158.5" fill="none" stroke="#5E5E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M547.9 231.6 A200 200 0 0 1 547.9 368.4"/><path d="M545.9 358.1 L547.9 368.4 L556.1 361.8" fill="none" stroke="#5E5E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M510.9 431.2 A200 200 0 0 1 436.5 484.8"/><path d="M442.8 476.3 L436.5 484.8 L446.9 486.3" fill="none" stroke="#5E5E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M283.5 484.8 A200 200 0 0 1 209.1 431.2"/><path d="M219.0 434.5 L209.1 431.2 L210.9 441.5" fill="none" stroke="#5E5E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M172.1 368.4 A200 200 0 0 1 172.1 231.6"/><path d="M174.1 241.9 L172.1 231.6 L163.9 238.2" fill="none" stroke="#5E5E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M209.1 168.8 A200 200 0 0 1 283.5 115.2"/><path d="M277.2 123.7 L283.5 115.2 L273.1 113.7" fill="none" stroke="#5E5E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <g stroke="#878787" stroke-width="1.2" fill="none" marker-end="url(#a)">
-    <line x1="180" y1="86" x2="180" y2="106"/><line x1="180" y1="166" x2="180" y2="186"/>
-    <line x1="180" y1="246" x2="180" y2="266"/><line x1="180" y1="326" x2="180" y2="346"/>
-    <line x1="180" y1="406" x2="180" y2="426"/>
-    <line x1="280" y1="58" x2="336" y2="58"/><line x1="280" y1="138" x2="336" y2="138"/>
-    <line x1="280" y1="218" x2="336" y2="218"/><line x1="280" y1="298" x2="336" y2="298"/>
-    <line x1="280" y1="378" x2="336" y2="378"/><line x1="280" y1="458" x2="336" y2="458"/>
-    <path d="M80 458 H50 V58 H76"/>
-  </g>
-  <g font-size="12" fill="#5E5E5E">
-    <rect x="80" y="510" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
-    <text x="102" y="522">Committed Markdown handoff</text>
-    <rect x="310" y="510" width="14" height="14" rx="3" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="0.8"/>
-    <text x="332" y="522">Verification gate · left line = loop back to Plan</text>
-  </g>
+  <path d="M399.0 232.5 A78 78 0 1 1 333.3 226.7" fill="none" stroke="#C0502A" stroke-width="2"/><path d="M325.2 236.7 L333.3 226.7 L320.7 224.3" fill="none" stroke="#C0502A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="360" y="296" text-anchor="middle" font-size="19" fill="#2C2C2C">commit ลง git</text>
+  <text x="360" y="320" text-anchor="middle" font-size="13" fill="#5E5E5E">ทุกขั้นส่งต่อด้วยไฟล์</text>
+  <rect x="292.0" y="77.0" width="136" height="46" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+  <text x="360.0" y="107.0" text-anchor="middle" font-size="20" font-weight="600" fill="#0C447C">วางแผน</text>
+  <rect x="465.2" y="177.0" width="136" height="46" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
+  <text x="533.2" y="207.0" text-anchor="middle" font-size="20" font-weight="600" fill="#3C3489">ออกแบบ</text>
+  <rect x="465.2" y="377.0" width="136" height="46" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.2"/>
+  <text x="533.2" y="407.0" text-anchor="middle" font-size="20" font-weight="600" fill="#27500A">เขียนโค้ด</text>
+  <rect x="292.0" y="477.0" width="136" height="46" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="1.2"/>
+  <text x="360.0" y="507.0" text-anchor="middle" font-size="20" font-weight="600" fill="#712B13">เทส</text>
+  <rect x="118.8" y="377.0" width="136" height="46" rx="8" fill="#FBEAF0" stroke="#993556" stroke-width="1.2"/>
+  <text x="186.8" y="407.0" text-anchor="middle" font-size="20" font-weight="600" fill="#72243E">deploy</text>
+  <rect x="118.8" y="177.0" width="136" height="46" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.2"/>
+  <text x="186.8" y="207.0" text-anchor="middle" font-size="20" font-weight="600" fill="#085041">ดูแลระบบ</text>
+  <path d="M465.0 64.6 h13 l5 5 v19 h-18 z" fill="#F3E9D2" stroke="#854F0B" stroke-width="1"/>
+  <text x="491.0" y="81.6" text-anchor="start" font-size="16" fill="#412402" font-family="ui-monospace,Menlo,Consolas,monospace">intent.md</text>
+  <path d="M594.0 288.0 h13 l5 5 v19 h-18 z" fill="#F3E9D2" stroke="#854F0B" stroke-width="1"/>
+  <text x="620.0" y="305.0" text-anchor="start" font-size="16" fill="#412402" font-family="ui-monospace,Menlo,Consolas,monospace">spec.md</text>
+  <path d="M465.0 511.4 h13 l5 5 v19 h-18 z" fill="#F3E9D2" stroke="#854F0B" stroke-width="1"/>
+  <text x="491.0" y="528.4" text-anchor="start" font-size="16" fill="#412402" font-family="ui-monospace,Menlo,Consolas,monospace">plan.md</text>
+  <path d="M237.0 511.4 h13 l5 5 v19 h-18 z" fill="#F3E9D2" stroke="#854F0B" stroke-width="1"/>
+  <text x="229.0" y="528.4" text-anchor="end" font-size="16" fill="#412402" font-family="'Sarabun','Noto Sans Thai','Leelawadee UI','Thonburi',Tahoma,sans-serif">โค้ด + เทส</text>
+  <path d="M108.0 288.0 h13 l5 5 v19 h-18 z" fill="#F3E9D2" stroke="#854F0B" stroke-width="1"/>
+  <text x="100.0" y="305.0" text-anchor="end" font-size="16" fill="#412402" font-family="'Sarabun','Noto Sans Thai','Leelawadee UI','Thonburi',Tahoma,sans-serif">PR</text>
+  <path d="M237.0 64.6 h13 l5 5 v19 h-18 z" fill="#F3E9D2" stroke="#854F0B" stroke-width="1"/>
+  <text x="229.0" y="81.6" text-anchor="end" font-size="16" fill="#412402" font-family="'Sarabun','Noto Sans Thai','Leelawadee UI','Thonburi',Tahoma,sans-serif">intent.md ใหม่</text>
 </svg>
