@@ -23,7 +23,7 @@ AI now writes code in hours, yet features still reach customers at the old pace.
 SDLC Loop turns the linear SDLC, held together by documents, tickets and sign-offs, into a **loop** where each stage hands off through an explicit committed file. Claude can pick up the next stage immediately, while humans stay above the loop and decide intent and risk at each gate.
 
 <p align="center">
-  <img src="docs/sdlc-loop.svg" alt="Six-stage SDLC loop and its handoff files" width="680">
+  <img src="docs/sdlc-loop.svg" alt="Six-stage SDLC loop and its handoff files" width="760">
 </p>
 
 ## Features

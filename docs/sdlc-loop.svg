@@ -1,39 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="620" viewBox="0 0 720 620" font-family="'Sarabun','Noto Sans Thai','Leelawadee UI','Thonburi',Tahoma,sans-serif">
-  <title>SDLC loop: วางแผน ออกแบบ เขียนโค้ด เทส deploy ดูแลระบบ วนกลับ โดยทุกขั้น commit ลง git</title>
-  <rect width="720" height="620" rx="18" fill="#FBF7EF"/>
-  <g fill="none" stroke="#5E5E5E" stroke-width="1.4">
-    <path d="M436.5 115.2 A200 200 0 0 1 510.9 168.8"/><path d="M501.0 165.5 L510.9 168.8 L509.1 158.5" fill="none" stroke="#5E5E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M547.9 231.6 A200 200 0 0 1 547.9 368.4"/><path d="M545.9 358.1 L547.9 368.4 L556.1 361.8" fill="none" stroke="#5E5E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M510.9 431.2 A200 200 0 0 1 436.5 484.8"/><path d="M442.8 476.3 L436.5 484.8 L446.9 486.3" fill="none" stroke="#5E5E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M283.5 484.8 A200 200 0 0 1 209.1 431.2"/><path d="M219.0 434.5 L209.1 431.2 L210.9 441.5" fill="none" stroke="#5E5E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M172.1 368.4 A200 200 0 0 1 172.1 231.6"/><path d="M174.1 241.9 L172.1 231.6 L163.9 238.2" fill="none" stroke="#5E5E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M209.1 168.8 A200 200 0 0 1 283.5 115.2"/><path d="M277.2 123.7 L283.5 115.2 L273.1 113.7" fill="none" stroke="#5E5E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-  <path d="M399.0 232.5 A78 78 0 1 1 333.3 226.7" fill="none" stroke="#C0502A" stroke-width="2"/><path d="M325.2 236.7 L333.3 226.7 L320.7 224.3" fill="none" stroke="#C0502A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="360" y="296" text-anchor="middle" font-size="19" fill="#2C2C2C">commit ลง git</text>
-  <text x="360" y="320" text-anchor="middle" font-size="13" fill="#5E5E5E">ทุกขั้นส่งต่อด้วยไฟล์</text>
-  <rect x="292.0" y="77.0" width="136" height="46" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
-  <text x="360.0" y="107.0" text-anchor="middle" font-size="20" font-weight="600" fill="#0C447C">วางแผน</text>
-  <rect x="465.2" y="177.0" width="136" height="46" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.2"/>
-  <text x="533.2" y="207.0" text-anchor="middle" font-size="20" font-weight="600" fill="#3C3489">ออกแบบ</text>
-  <rect x="465.2" y="377.0" width="136" height="46" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.2"/>
-  <text x="533.2" y="407.0" text-anchor="middle" font-size="20" font-weight="600" fill="#27500A">เขียนโค้ด</text>
-  <rect x="292.0" y="477.0" width="136" height="46" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="1.2"/>
-  <text x="360.0" y="507.0" text-anchor="middle" font-size="20" font-weight="600" fill="#712B13">เทส</text>
-  <rect x="118.8" y="377.0" width="136" height="46" rx="8" fill="#FBEAF0" stroke="#993556" stroke-width="1.2"/>
-  <text x="186.8" y="407.0" text-anchor="middle" font-size="20" font-weight="600" fill="#72243E">deploy</text>
-  <rect x="118.8" y="177.0" width="136" height="46" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.2"/>
-  <text x="186.8" y="207.0" text-anchor="middle" font-size="20" font-weight="600" fill="#085041">ดูแลระบบ</text>
-  <path d="M465.0 64.6 h13 l5 5 v19 h-18 z" fill="#F3E9D2" stroke="#854F0B" stroke-width="1"/>
-  <text x="491.0" y="81.6" text-anchor="start" font-size="16" fill="#412402" font-family="ui-monospace,Menlo,Consolas,monospace">intent.md</text>
-  <path d="M594.0 288.0 h13 l5 5 v19 h-18 z" fill="#F3E9D2" stroke="#854F0B" stroke-width="1"/>
-  <text x="620.0" y="305.0" text-anchor="start" font-size="16" fill="#412402" font-family="ui-monospace,Menlo,Consolas,monospace">spec.md</text>
-  <path d="M465.0 511.4 h13 l5 5 v19 h-18 z" fill="#F3E9D2" stroke="#854F0B" stroke-width="1"/>
-  <text x="491.0" y="528.4" text-anchor="start" font-size="16" fill="#412402" font-family="ui-monospace,Menlo,Consolas,monospace">plan.md</text>
-  <path d="M237.0 511.4 h13 l5 5 v19 h-18 z" fill="#F3E9D2" stroke="#854F0B" stroke-width="1"/>
-  <text x="229.0" y="528.4" text-anchor="end" font-size="16" fill="#412402" font-family="'Sarabun','Noto Sans Thai','Leelawadee UI','Thonburi',Tahoma,sans-serif">โค้ด + เทส</text>
-  <path d="M108.0 288.0 h13 l5 5 v19 h-18 z" fill="#F3E9D2" stroke="#854F0B" stroke-width="1"/>
-  <text x="100.0" y="305.0" text-anchor="end" font-size="16" fill="#412402" font-family="'Sarabun','Noto Sans Thai','Leelawadee UI','Thonburi',Tahoma,sans-serif">PR</text>
-  <path d="M237.0 64.6 h13 l5 5 v19 h-18 z" fill="#F3E9D2" stroke="#854F0B" stroke-width="1"/>
-  <text x="229.0" y="81.6" text-anchor="end" font-size="16" fill="#412402" font-family="'Sarabun','Noto Sans Thai','Leelawadee UI','Thonburi',Tahoma,sans-serif">intent.md ใหม่</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="860" viewBox="0 0 1000 860">
+<title>AI-native SDLC loop · ลูปพัฒนาซอฟต์แวร์แบบ AI-native</title>
+<desc>Six stages in a loop: Plan, Design, Build, Test, Deploy, Maintain. Each stage hands off a committed file and passes a human gate.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F8FAFF"/><stop offset="1" stop-color="#F5F3FF"/>
+  </linearGradient>
+  <radialGradient id="hub" cx="0.5" cy="0.4" r="0.7">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF2FF"/>
+  </radialGradient>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
+    <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E1B4B" flood-opacity="0.10"/>
+  </filter>
+  <filter id="sh2" x="-20%" y="-20%" width="140%" height="160%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E1B4B" flood-opacity="0.08"/>
+  </filter>
+</defs>
+<rect x="0.5" y="0.5" width="999" height="859" rx="24" fill="url(#bg)" stroke="#E5E7EB"/>
+<text x="40" y="58" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="24" font-weight="700" fill="#111827">AI-native SDLC loop</text>
+<text x="960" y="58" text-anchor="end" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="13" fill="#9CA3AF">Based on Anthropic’s AI-native SDLC playbook</text>
+<text x="40" y="86" font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="16" fill="#6B7280">ลูปพัฒนาซอฟต์แวร์แบบ AI-native · ส่งต่องานด้วยไฟล์ คนตัดสินที่ทุก gate</text>
+<circle cx="500" cy="452" r="236" fill="none" stroke="#E0E7FF" stroke-width="18" opacity="0.7"/>
+<path d="M598.8 237.7 A236 236 0 0 1 671.9 290.3" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/><path d="M660.5 287.3 L671.9 290.3 L669.6 278.8" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M723.8 377.1 A236 236 0 0 1 723.8 526.9" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/><path d="M721.1 515.4 L723.8 526.9 L732.9 519.4" fill="none" stroke="#7C3AED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M671.9 613.7 A236 236 0 0 1 598.8 666.3" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round"/><path d="M605.3 656.5 L598.8 666.3 L610.5 667.8" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M401.2 666.3 A236 236 0 0 1 328.1 613.7" fill="none" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/><path d="M339.5 616.7 L328.1 613.7 L330.4 625.2" fill="none" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M276.2 526.9 A236 236 0 0 1 276.2 377.1" fill="none" stroke="#DB2777" stroke-width="3" stroke-linecap="round"/><path d="M278.9 388.6 L276.2 377.1 L267.1 384.6" fill="none" stroke="#DB2777" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M328.1 290.3 A236 236 0 0 1 401.2 237.7" fill="none" stroke="#0891B2" stroke-width="3" stroke-linecap="round"/><path d="M394.7 247.5 L401.2 237.7 L389.5 236.2" fill="none" stroke="#0891B2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="500" cy="452" r="112" fill="url(#hub)" stroke="#C7D2FE" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M560.1 339.0 A128 128 0 1 1 439.9 339.0" fill="none" stroke="#A5B4FC" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+<path d="M434.6 348.1 L439.9 339.0 L429.3 338.3" fill="none" stroke="#818CF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#F05033" stroke-width="3" fill="none" stroke-linecap="round">
+  <line x1="488" y1="388" x2="488" y2="414"/>
+  <path d="M512 396 C512 406 488 402 488 410"/>
+</g>
+<g fill="#FFFFFF" stroke="#F05033" stroke-width="3">
+  <circle cx="488" cy="386" r="5"/><circle cx="488" cy="416" r="5"/><circle cx="512" cy="392" r="5"/>
+</g>
+<text x="500" y="454" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="21" font-weight="700" fill="#1E1B4B">commit to git</text>
+<text x="500" y="480" text-anchor="middle" font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="16" fill="#4B5563">ทุกขั้น commit ลง git</text>
+<text x="500" y="506" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="12.5" fill="#6B7280">files are the handoff</text>
+<g filter="url(#sh)"><rect x="412.0" y="183.0" width="176" height="66" rx="16" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="2"/></g>
+<rect x="424.0" y="198.0" width="36" height="36" rx="11" fill="#2563EB"/>
+<text x="442.0" y="222.0" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
+<text x="472.0" y="213.0" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="19" font-weight="700" fill="#111827">Plan</text>
+<text x="472.0" y="235.0" font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="15" fill="#2563EB">วางแผน</text>
+<g filter="url(#sh)"><rect x="616.4" y="301.0" width="176" height="66" rx="16" fill="#FFFFFF" stroke="#EDE9FE" stroke-width="2"/></g>
+<rect x="628.4" y="316.0" width="36" height="36" rx="11" fill="#7C3AED"/>
+<text x="646.4" y="340.0" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
+<text x="676.4" y="331.0" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="19" font-weight="700" fill="#111827">Design</text>
+<text x="676.4" y="353.0" font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="15" fill="#7C3AED">ออกแบบ</text>
+<g filter="url(#sh)"><rect x="616.4" y="537.0" width="176" height="66" rx="16" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="2"/></g>
+<rect x="628.4" y="552.0" width="36" height="36" rx="11" fill="#059669"/>
+<text x="646.4" y="576.0" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">3</text>
+<text x="676.4" y="567.0" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="19" font-weight="700" fill="#111827">Build</text>
+<text x="676.4" y="589.0" font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="15" fill="#059669">เขียนโค้ด</text>
+<g filter="url(#sh)"><rect x="412.0" y="655.0" width="176" height="66" rx="16" fill="#FFFFFF" stroke="#FFEDD5" stroke-width="2"/></g>
+<rect x="424.0" y="670.0" width="36" height="36" rx="11" fill="#EA580C"/>
+<text x="442.0" y="694.0" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">4</text>
+<text x="472.0" y="685.0" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="19" font-weight="700" fill="#111827">Test</text>
+<text x="472.0" y="707.0" font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="15" fill="#EA580C">ทดสอบ</text>
+<g filter="url(#sh)"><rect x="207.6" y="537.0" width="176" height="66" rx="16" fill="#FFFFFF" stroke="#FCE7F3" stroke-width="2"/></g>
+<rect x="219.6" y="552.0" width="36" height="36" rx="11" fill="#DB2777"/>
+<text x="237.6" y="576.0" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">5</text>
+<text x="267.6" y="567.0" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="19" font-weight="700" fill="#111827">Deploy</text>
+<text x="267.6" y="589.0" font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="15" fill="#DB2777">ดีพลอย</text>
+<g filter="url(#sh)"><rect x="207.6" y="301.0" width="176" height="66" rx="16" fill="#FFFFFF" stroke="#CFFAFE" stroke-width="2"/></g>
+<rect x="219.6" y="316.0" width="36" height="36" rx="11" fill="#0891B2"/>
+<text x="237.6" y="340.0" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">6</text>
+<text x="267.6" y="331.0" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,'Noto Sans Thai','Sarabun',sans-serif" font-size="19" font-weight="700" fill="#111827">Maintain</text>
+<text x="267.6" y="353.0" font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="15" fill="#0891B2">ดูแลระบบ</text>
+<g filter="url(#sh2)"><rect x="574.0" y="118.4" width="206" height="54" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/></g>
+<path d="M588.0 131.4 h14 l7 7 v21 h-21 z" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6" stroke-linejoin="round"/><path d="M602.0 131.4 v7 h7" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="618.0" y="141.4" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#111827">intent.md</text>
+<text x="618.0" y="160.4" font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="12.5" fill="#6B7280">PO ยอมรับเจตนา</text>
+<g filter="url(#sh2)"><rect x="751.0" y="425.0" width="206" height="54" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/></g>
+<path d="M765.0 438.0 h14 l7 7 v21 h-21 z" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6" stroke-linejoin="round"/><path d="M779.0 438.0 v7 h7" fill="none" stroke="#7C3AED" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="795.0" y="448.0" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#111827">spec.md</text>
+<text x="795.0" y="467.0" font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="12.5" fill="#6B7280">PO เซ็นรับสเปก</text>
+<g filter="url(#sh2)"><rect x="574.0" y="731.6" width="206" height="54" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/></g>
+<path d="M588.0 744.6 h14 l7 7 v21 h-21 z" fill="#D1FAE5" stroke="#059669" stroke-width="1.6" stroke-linejoin="round"/><path d="M602.0 744.6 v7 h7" fill="none" stroke="#059669" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="618.0" y="754.6" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#111827">plan.md</text>
+<text x="618.0" y="773.6" font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="12.5" fill="#6B7280">ยอมรับแผนก่อนแก้โค้ด</text>
+<g filter="url(#sh2)"><rect x="220.0" y="731.6" width="206" height="54" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/></g>
+<path d="M234.0 744.6 h14 l7 7 v21 h-21 z" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.6" stroke-linejoin="round"/><path d="M248.0 744.6 v7 h7" fill="none" stroke="#EA580C" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="264.0" y="754.6" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#111827">tests + evals</text>
+<text x="264.0" y="773.6" font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="12.5" fill="#6B7280">เทสและ eval ผ่าน</text>
+<g filter="url(#sh2)"><rect x="43.0" y="425.0" width="206" height="54" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/></g>
+<path d="M57.0 438.0 h14 l7 7 v21 h-21 z" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.6" stroke-linejoin="round"/><path d="M71.0 438.0 v7 h7" fill="none" stroke="#DB2777" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="87.0" y="448.0" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#111827">PR · REVIEW.md</text>
+<text x="87.0" y="467.0" font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="12.5" fill="#6B7280">คนอนุมัติ PR และ release</text>
+<g filter="url(#sh2)"><rect x="220.0" y="118.4" width="206" height="54" rx="12" fill="#FFFFFF" stroke="#E5E7EB"/></g>
+<path d="M234.0 131.4 h14 l7 7 v21 h-21 z" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.6" stroke-linejoin="round"/><path d="M248.0 131.4 v7 h7" fill="none" stroke="#0891B2" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="264.0" y="141.4" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#111827">new intent.md</text>
+<text x="264.0" y="160.4" font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="12.5" fill="#6B7280">on-call คัดกรอง</text>
+<g font-family="'Noto Sans Thai','Sarabun','Leelawadee UI','Thonburi',sans-serif" font-size="13.5" fill="#4B5563"><rect x="40" y="812" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2"/><text x="66" y="826">Stage · ขั้นตอน</text><path d="M210 811 h11 l5 5 v15 h-16 z" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.4"/><text x="236" y="826">Handoff file + human gate · ไฟล์ส่งต่อ และจุดที่คนตัดสิน</text></g>
 </svg>
