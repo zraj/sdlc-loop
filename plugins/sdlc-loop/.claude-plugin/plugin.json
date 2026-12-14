@@ -1,8 +1,8 @@
 {
   "name": "sdlc-loop",
   "displayName": "SDLC Loop",
-  "version": "1.0.0",
-  "description": "Router skill that runs work through a 6-stage AI-native SDLC loop (Plan → Design → Code → Test → Deploy → Monitor) with committed Markdown handoffs and human gates.",
+  "version": "1.1.0",
+  "description": "Router skill that runs work through a 6-stage AI-native SDLC loop (Plan → Design → Build → Test → Deploy → Maintain) with committed Markdown handoffs and human gates.",
   "author": {
     "name": "zraj",
     "url": "https://github.com/zraj"

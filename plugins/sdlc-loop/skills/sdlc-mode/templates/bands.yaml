@@ -1,0 +1,23 @@
+# bands.yaml — ช่วงปกติของตัวเลขโปรดักชัน ใช้กับสคริปต์ตรวจจับแบบ deterministic
+# ระดับการตอบสนอง:
+#   1σ  บันทึกไว้เท่านั้น
+#   2σ  Claude วิเคราะห์แบบอ่านอย่างเดียว
+#   3σ  Claude เสนอ PR แก้ไข หรือ runbook ที่อนุมัติไว้ล่วงหน้า (คนคัดกรองก่อนเสมอ)
+
+service: <ชื่อ service>
+owner: <service owner / on-call rotation>
+
+metrics:
+  - name: error_rate
+    source: <query หรือ endpoint ที่ใช้ดึงค่า>
+    window: 5m
+    baseline: 0.4      # ค่าเฉลี่ยปกติ (%)
+    sigma: 0.15        # ส่วนเบี่ยงเบนมาตรฐาน
+    runbook: runbooks/error-rate.md
+
+  - name: p95_latency_ms
+    source: <query>
+    window: 5m
+    baseline: 220
+    sigma: 40
+    runbook: runbooks/latency.md

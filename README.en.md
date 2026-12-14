@@ -3,10 +3,10 @@
 # SDLC Loop
 
 **A Claude Code plugin that runs every piece of work through an AI-native SDLC loop.**
-**Plan → Design → Code → Test → Deploy → Monitor, handed off through committed Markdown files.**
+**Plan → Design → Build → Test → Deploy → Maintain, handed off through files committed to git.**
 
 [![Validate plugin](https://github.com/zraj/sdlc-loop/actions/workflows/validate.yml/badge.svg)](https://github.com/zraj/sdlc-loop/actions/workflows/validate.yml)
-![Version](https://img.shields.io/badge/version-1.0.0-534AB7)
+![Version](https://img.shields.io/badge/version-1.1.0-534AB7)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-0F6E56)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
@@ -30,8 +30,8 @@ SDLC Loop turns the linear SDLC, held together by documents, tickets and sign-of
 
 - **Automatic routing** reads `.sdlc/<feature>/` to find the current stage and picks the right playbook.
 - **Six playbooks**, each with clear steps and a gate that must pass before moving on.
-- **Templates** for `intent.md`, `spec.md`, `plan.md` and `CLAUDE.md` rules.
-- **Built-in guardrails**: no code before a plan, no agent approving its own PR, and a stop before anything irreversible.
+- **Templates** for `intent.md`, `spec.md`, `plan.md`, `REVIEW.md`, `bands.yaml` and `CLAUDE.md` rules.
+- **Built-in guardrails**: no code edits before the plan is accepted, no agent approving its own PR or pushing to main, and a stop before anything irreversible.
 - **Compounding knowledge**: when Claude makes the same mistake twice, it records a rule in `CLAUDE.md` and suggests a hook when the rule must be enforced.
 
 ## Install
@@ -86,18 +86,20 @@ Claude restates the goal, names the current stage, follows that stage's playbook
 
 | Stage | What Claude does | Handoff | Gate (human decides) |
 |---|---|---|---|
-| 1 Plan | Clarifies the goal, then writes a spec under company rules | `intent.md` → `spec.md` | PO approves `intent.md` |
-| 2 Design | Plans which files change and which tests to write | `plan.md` | Plan reviewed before any code |
-| 3 Code | Implements the plan, records repeated mistakes | `CLAUDE.md` | — |
-| 4 Test | Runs tests and build, fixes bugs failing-test-first | Tests in repo | Tests and build pass |
-| 5 Deploy | Opens a PR reviewed by a separate AI reviewer | Pull request | Human judges intent and risk |
-| 6 Monitor | Watches metrics, analyses large deviations read-only | New `intent.md` | Human approves fix or rollback |
+| 1 Plan | Clarifies the goal with the originator and drafts the intent | `intent.md` | Product owner accepts or rejects |
+| 2 Design | Writes the spec from the intent, guided by org standards | `spec.md` | PO signs off; tech lead for higher-risk work |
+| 3 Build | Writes the plan in plan mode, then implements it | `plan.md` + `CLAUDE.md` | Engineer accepts the plan before any code edit |
+| 4 Test | Runs tests, build and evals; fixes bugs failing-test-first | Test output, screenshots, eval results | Tests and evals meet the bar |
+| 5 Deploy | Opens a PR reviewed against the review policy | Pull request + `REVIEW.md` | Code owner approves the PR; release manager authorizes production |
+| 6 Maintain | Compares metrics with `bands.yaml`: 1σ log, 2σ diagnose read-only, 3σ propose a PR | New `intent.md` | On-call triages; fixes go through PR review |
 
 ### Files in your project
 
 ```text
 your-repo/
-├── CLAUDE.md                 # team knowledge and rules, grows over time
+├── CLAUDE.md                 # team knowledge and rules, under one page
+├── REVIEW.md                 # PR review policy, owned by the tech lead
+├── bands.yaml                # normal ranges for production metrics
 └── .sdlc/
     └── export-csv/           # one folder per piece of work
         ├── intent.md
@@ -106,6 +108,16 @@ your-repo/
 ```
 
 See a fully filled example in [`examples/.sdlc/export-csv/`](examples/.sdlc/export-csv/). The templates and example are written in Thai; Claude replies in whatever language you write in.
+
+## Getting started as a team
+
+The article recommends starting with the plays that need nothing else in place. Stages are modular, so adopt them in any order.
+
+1. Agree on an `intent.md` template and have a product owner use it.
+2. Run `/init`, trim the generated `CLAUDE.md` to day-one essentials, and commit it.
+3. Pick one inconsistently enforced policy and encode it as a skill.
+4. List the approval gates that must survive and express each as a hook.
+5. Start with two or three parallel sessions via `claude --worktree <name>`, adding more only while review keeps up.
 
 ## Principles
 
@@ -117,11 +129,11 @@ See a fully filled example in [`examples/.sdlc/export-csv/`](examples/.sdlc/expo
 | Planning | Intent before spec | Know what and why before the details |
 | | Plan in docs, not code | Changing a plan is cheaper than rewriting code |
 | Knowledge | Twice wrong, write it down | A repeated mistake becomes a `CLAUDE.md` rule |
-| | Hooks over skills | Skills reduce mistakes; hooks make them near impossible |
-| Verification | Self-check first | Tests and build pass before a human sees the work |
-| | Failing test first | Fix bugs with a failing test, then keep it |
+| | Hooks over skills | Skills reduce mistakes; hooks make them near impossible. Gates that must survive become hooks |
+| Verification | Self-check first | Tests, build and evals pass before a human sees the work |
+| | Failing test first | Fix bugs with a failing test, keep it, never edit tests to make them pass |
 | | No self-approval | The author never approves its own work |
-| Adoption | Manual first, loop later | Run stages by hand before chaining them |
+| Adoption | Manual first, loop later | Start with `intent.md` and `CLAUDE.md`, then chain the stages |
 
 ## Update and uninstall
 
@@ -142,8 +154,8 @@ claude plugin validate ./plugins/sdlc-loop --strict
 
 ## Credits
 
-- The loop is based on Anthropic's *"The AI-native SDLC playbook"* (claude.com).
-- The router-skill structure is inspired by `poteto-mode` in Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack).
+- The loop, handoff files and gates follow [*The AI-native SDLC playbook*](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) by Louis Claxton, Anthropic (August 21, 2026).
+- The router-skill structure is inspired by `poteto-mode` in Lauren Tan's pstack.
 - This is a community project, not an official Anthropic or Cursor product.
 
 ## License

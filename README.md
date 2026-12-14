@@ -3,10 +3,10 @@
 # SDLC Loop
 
 **ปลั๊กอินสำหรับ Claude Code ที่พางานทุกชิ้นวิ่งผ่านลูป SDLC แบบ AI-native**
-**วางแผน → ออกแบบ → เขียนโค้ด → ทดสอบ → ดีพลอย → ดูแลระบบ โดยส่งต่องานด้วยไฟล์ Markdown ที่คอมมิตไว้**
+**วางแผน → ออกแบบ → เขียนโค้ด → ทดสอบ → ดีพลอย → ดูแลระบบ โดยส่งต่องานด้วยไฟล์ที่คอมมิตลง git**
 
 [![Validate plugin](https://github.com/zraj/sdlc-loop/actions/workflows/validate.yml/badge.svg)](https://github.com/zraj/sdlc-loop/actions/workflows/validate.yml)
-![Version](https://img.shields.io/badge/version-1.0.0-534AB7)
+![Version](https://img.shields.io/badge/version-1.1.0-534AB7)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-0F6E56)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
@@ -30,8 +30,8 @@ SDLC Loop แก้ปัญหานี้ด้วยการเปลี่�
 
 - **Router อัตโนมัติ** ดูจากไฟล์ใน `.sdlc/<feature>/` ว่างานอยู่ขั้นไหน แล้วเลือก playbook ให้เอง
 - **6 playbooks** แต่ละขั้นมีขั้นตอนชัดเจน และจบด้วย gate ที่ต้องผ่านก่อนไปขั้นถัดไป
-- **แม่แบบไฟล์ครบชุด** สำหรับ `intent.md`, `spec.md`, `plan.md` และกฎใน `CLAUDE.md`
-- **กันพลาดในตัว** ห้ามเขียนโค้ดก่อนมีแผน ห้ามเอเจนต์อนุมัติ PR ของตัวเอง และหยุดถามก่อนทำสิ่งที่ย้อนกลับไม่ได้
+- **แม่แบบไฟล์ครบชุด** สำหรับ `intent.md`, `spec.md`, `plan.md`, `REVIEW.md`, `bands.yaml` และกฎใน `CLAUDE.md`
+- **กันพลาดในตัว** ห้ามแก้โค้ดก่อนแผนได้รับการยอมรับ ห้ามเอเจนต์อนุมัติ PR ของตัวเองหรือ push เข้า main และหยุดถามก่อนทำสิ่งที่ย้อนกลับไม่ได้
 - **เรียนรู้สะสม** ถ้า Claude ทำผิดเรื่องเดิมสองครั้ง จะจดเป็นกฎใน `CLAUDE.md` และเสนอ hook ถ้าควรบังคับ
 
 ## ติดตั้ง
@@ -98,18 +98,20 @@ Claude จะทวนเป้าหมาย บอกว่างานอย
 
 | ขั้น | สิ่งที่ Claude ทำ | ไฟล์ส่งต่อ | Gate (คนตัดสิน) |
 |---|---|---|---|
-| 1 Plan | คุยจนเป้าหมายชัด แล้วเขียน spec ตามกฎบริษัท | `intent.md` → `spec.md` | PO อนุมัติ `intent.md` |
-| 2 Design | วางแผนว่าจะแก้ไฟล์ไหนและเทสอะไร | `plan.md` | คนรีวิวแผนก่อนเขียนโค้ด |
-| 3 Code | เขียนโค้ดตามแผน จดบทเรียนเมื่อผิดซ้ำ | `CLAUDE.md` | — |
-| 4 Test | รันเทสและบิลด์ แก้บั๊กด้วยเทสที่เฟลก่อน | เทสในรีโป | เทสและบิลด์ต้องผ่าน |
-| 5 Deploy | เปิด PR และให้ AI อีกตัวรีวิว | Pull request | คนตัดสินเจตนาและความเสี่ยง |
-| 6 Monitor | เฝ้าตัวเลข วิเคราะห์เมื่อเพี้ยนมาก | `intent.md` ใหม่ | คนอนุมัติ fix หรือ rollback |
+| 1 Plan (วางแผน) | คุยกับผู้ริเริ่มงานจนชัด แล้วร่างเจตนา | `intent.md` | Product Owner ยอมรับหรือปฏิเสธ |
+| 2 Design (ออกแบบ) | เขียน spec จาก intent ตามมาตรฐานองค์กร | `spec.md` | PO เซ็นรับ งานเสี่ยงสูงผ่าน tech lead |
+| 3 Build (เขียนโค้ด) | เขียนแผนใน plan mode แล้วเขียนโค้ดตามแผน | `plan.md` + `CLAUDE.md` | วิศวกรยอมรับแผนก่อนแก้โค้ด |
+| 4 Test (ทดสอบ) | รันเทส บิลด์ และ eval แก้บั๊กด้วยเทสที่เฟลก่อน | ผลเทส ภาพหน้าจอ ผล eval | เทสและ eval ผ่านเกณฑ์ |
+| 5 Deploy (ดีพลอย) | เปิด PR และรีวิวตามนโยบาย | Pull request + `REVIEW.md` | code owner อนุมัติ PR, release manager อนุมัติขึ้นโปรดักชัน |
+| 6 Maintain (ดูแลระบบ) | เทียบตัวเลขกับ `bands.yaml` 1σ จด 2σ วิเคราะห์ 3σ เสนอ PR | `intent.md` ใหม่ | on-call คัดกรอง การแก้ผ่าน PR review |
 
 ### โครงสร้างไฟล์ในโปรเจกต์ของคุณ
 
 ```text
 your-repo/
-├── CLAUDE.md                 # ความรู้และกฎของทีม สะสมไปเรื่อย ๆ
+├── CLAUDE.md                 # ความรู้และกฎของทีม ไม่เกินหนึ่งหน้า
+├── REVIEW.md                 # นโยบายการรีวิว PR (tech lead เป็นเจ้าของ)
+├── bands.yaml                # ช่วงปกติของตัวเลขโปรดักชัน
 └── .sdlc/
     └── export-csv/           # หนึ่งโฟลเดอร์ต่อหนึ่งงาน
         ├── intent.md         # อยากได้อะไร ทำไม ติดอะไร
@@ -118,6 +120,16 @@ your-repo/
 ```
 
 ดูตัวอย่างไฟล์ที่กรอกครบแล้วได้ใน [`examples/.sdlc/export-csv/`](examples/.sdlc/export-csv/)
+
+## เริ่มต้นสำหรับทีมใหม่
+
+บทความต้นฉบับแนะนำให้เริ่มจากขั้นที่ไม่ต้องมีอะไรรองรับก่อน แต่ละขั้นนำมาใช้แยกกันได้ ไม่ต้องรับทั้งลูปในวันแรก
+
+1. ตกลงแม่แบบ `intent.md` ร่วมกัน แล้วให้ Product Owner ใช้จริง
+2. รัน `/init` ใน repo ตัด `CLAUDE.md` ที่ได้ให้เหลือแค่สิ่งจำเป็นวันแรก แล้วคอมมิต
+3. เลือกนโยบายหนึ่งข้อที่ทีมทำไม่สม่ำเสมอ แล้วเขียนเป็น skill
+4. ลิสต์ gate การอนุมัติที่ต้องคงไว้ แล้วทำแต่ละข้อเป็น hook
+5. เริ่มเซสชันขนาน 2–3 เซสชันด้วย `claude --worktree <name>` และเพิ่มเฉพาะเมื่อการรีวิวยังตามทัน
 
 ## หลักการ (Principles)
 
@@ -129,11 +141,11 @@ your-repo/
 | Planning | Intent before spec | รู้ว่าอยากได้อะไรและทำไม ก่อนลงรายละเอียด |
 | | Plan in docs, not code | แก้แผนในเอกสารถูกกว่ารื้อโค้ด |
 | Knowledge | Twice wrong, write it down | ผิดเรื่องเดิมสองครั้ง ให้จดลง `CLAUDE.md` |
-| | Hooks over skills | skill ทำให้ผิดน้อยลง hook ทำให้แทบผิดไม่ได้ |
-| Verification | Self-check first | ผ่านเทสและบิลด์ก่อนส่งให้คนดู |
-| | Failing test first | แก้บั๊กด้วยเทสที่เฟลก่อน แล้วเก็บเทสไว้ |
+| | Hooks over skills | skill ทำให้ผิดน้อยลง hook ทำให้แทบผิดไม่ได้ gate ที่ต้องอยู่รอดควรเป็น hook |
+| Verification | Self-check first | ผ่านเทส บิลด์ และ eval ก่อนส่งให้คนดู |
+| | Failing test first | แก้บั๊กด้วยเทสที่เฟลก่อน แล้วเก็บเทสไว้ ห้ามแก้เทสเดิมเพื่อให้ผ่าน |
 | | No self-approval | ผู้เขียนกับผู้อนุมัติต้องแยกกันเสมอ |
-| Adoption | Manual first, loop later | ทำทีละขั้นด้วยมือก่อน แล้วค่อยต่อเป็นลูป |
+| Adoption | Manual first, loop later | เริ่มจาก `intent.md` กับ `CLAUDE.md` ก่อน แล้วค่อยต่อเป็นลูป |
 
 ## อัปเดตและถอนการติดตั้ง
 
@@ -153,7 +165,7 @@ sdlc-loop/
 │   ├── .claude-plugin/plugin.json
 │   └── skills/sdlc-mode/
 │       ├── SKILL.md              # router, principles, playbooks
-│       └── templates/            # แม่แบบ intent, spec, plan, claude-rule
+│       └── templates/            # แม่แบบ intent, spec, plan, review, bands, claude-rule
 ├── examples/.sdlc/export-csv/    # ตัวอย่างไฟล์ที่กรอกครบแล้ว
 ├── docs/sdlc-loop.svg
 └── .github/workflows/validate.yml
@@ -170,8 +182,8 @@ claude plugin validate ./plugins/sdlc-loop --strict
 
 ## เครดิต
 
-- แนวคิดลูปมาจาก Anthropic, *"The AI-native SDLC playbook"* (claude.com)
-- รูปแบบ router skill ได้แรงบันดาลใจจาก `poteto-mode` ใน [pstack](https://github.com/cursor/plugins/tree/main/pstack) ของ Lauren Tan
+- แนวคิดลูป ไฟล์ส่งต่อ และ gate ทั้งหมดอิงจาก [*The AI-native SDLC playbook*](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) โดย Louis Claxton, Anthropic (21 ส.ค. 2026)
+- รูปแบบ router skill ได้แรงบันดาลใจจาก `poteto-mode` ใน pstack ของ Lauren Tan
 - โปรเจกต์นี้เป็นงานของชุมชน ไม่ใช่ผลิตภัณฑ์ทางการของ Anthropic หรือ Cursor
 
 ## License

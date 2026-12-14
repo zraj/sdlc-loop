@@ -15,5 +15,5 @@
 - <ตัวชี้วัดที่ตรวจได้จริง>
 
 ---
-สถานะ: Draft | Approved
-อนุมัติโดย: <ชื่อ> · วันที่: <YYYY-MM-DD>
+สถานะ: Draft | Accepted | Rejected
+ยอมรับโดย: <Product Owner> · วันที่: <YYYY-MM-DD>

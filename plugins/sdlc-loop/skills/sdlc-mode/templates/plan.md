@@ -19,5 +19,5 @@
 2. <ขั้นตอน>
 
 ---
-สถานะ: Draft | Reviewed
-รีวิวโดย: <ชื่อ> · วันที่: <YYYY-MM-DD>
+สถานะ: Draft | Accepted
+ยอมรับโดย: <วิศวกร> · Tech lead/architect (ถ้างานเสี่ยงสูง): <ชื่อ> · วันที่: <YYYY-MM-DD>

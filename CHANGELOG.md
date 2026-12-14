@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-14
+
+Aligned with the original article, *The AI-native SDLC playbook* (Louis Claxton, Anthropic).
+
+### Changed
+- Stage-to-file mapping now matches the article: Plan produces `intent.md`, Design produces `spec.md`, Build produces `plan.md`.
+- Stage 3 is now **Build** (plan mode first; no code edits until the plan is accepted) and stage 6 is now **Maintain**.
+- Gates follow the article: PO accepts intent, PO signs off spec (tech lead for higher risk), engineer accepts plan, code owner approves PR, release manager authorizes production.
+- Test stage collects evidence (test and build output, screenshots, evals) and forbids editing tests to make them pass.
+- Maintain stage uses tiered responses against `bands.yaml`: 1σ log, 2σ read-only diagnosis, 3σ propose a PR or pre-approved runbook.
+- Circular loop diagram in the README.
+
+### Added
+- `REVIEW.md` and `bands.yaml` templates.
+- "Getting started as a team" section in both READMEs.
+
 ## [1.0.0] - 2026-12-14
 
 ### Added
