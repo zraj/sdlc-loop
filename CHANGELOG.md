@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-14
+
+### Added
+- Hooks that enforce the gates in projects with `.sdlc/ACTIVE`: human-only approval lines, `intent.md` → `spec.md` → `plan.md` → code order, protection of `ACTIVE`, checks on push, PR approval, merge and deploy commands, and a session-start reminder of the current stage.
+- Tests for the hook script.
+
+### Changed
+- `sdlc-mode` creates `.sdlc/ACTIVE` when work starts and asks a human to record every approval.
+
 ## [1.1.0] - 2026-12-14
 
 Aligned with the original article, *The AI-native SDLC playbook* (Louis Claxton, Anthropic).

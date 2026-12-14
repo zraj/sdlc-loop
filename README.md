@@ -6,7 +6,7 @@
 **วางแผน → ออกแบบ → เขียนโค้ด → ทดสอบ → ดีพลอย → ดูแลระบบ โดยส่งต่องานด้วยไฟล์ที่คอมมิตลง git**
 
 [![Validate plugin](https://github.com/zraj/sdlc-loop/actions/workflows/validate.yml/badge.svg)](https://github.com/zraj/sdlc-loop/actions/workflows/validate.yml)
-![Version](https://img.shields.io/badge/version-1.1.0-534AB7)
+![Version](https://img.shields.io/badge/version-1.2.0-534AB7)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-0F6E56)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
@@ -92,7 +92,33 @@ cp -r sdlc-loop/plugins/sdlc-loop/skills/sdlc-mode ~/.claude/skills/
 
 Claude จะทวนเป้าหมาย บอกว่างานอยู่ขั้นไหน แล้วทำตาม playbook ของขั้นนั้น เมื่อถึง gate จะหยุดรอให้คุณอนุมัติ
 
-> skill นี้ตั้ง `disable-model-invocation: true` ไว้ จึงทำงานเฉพาะตอนที่คุณพิมพ์คำสั่งเรียกเองเท่านั้น Claude จะไม่เปิดโหมดนี้ขึ้นมาเอง
+> skill นี้ตั้ง `disable-model-invocation: true` ไว้ Claude จะไม่เปิดโหมดนี้ขึ้นมาเอง ส่วน [hook](#hook-บังคับ-gate) จะทำงานเฉพาะโปรเจกต์ที่มี `.sdlc/ACTIVE` ซึ่งโหมดนี้สร้างเมื่อคุณเรียกใช้ และยังทำงานในเซสชันถัดไปจนกว่าคุณจะลบไฟล์นั้น
+
+## hook บังคับ gate
+
+เมื่อติดตั้งผ่าน marketplace ปลั๊กอินจะบังคับ gate หลักด้วย hook โดยเปิดใช้ต่อโปรเจกต์ด้วยไฟล์ `.sdlc/ACTIVE` (สองบรรทัด `slug:` และ `type: feature|bugfix` ไม่ต้องคอมมิต) ถ้าไม่มีไฟล์นี้ hook ปล่อยทุกอย่างผ่าน
+
+| hook | สิ่งที่ทำ |
+|---|---|
+| การอนุมัติ | ปฏิเสธเมื่อ Claude เขียนสถานะ `Accepted` / `Rejected` หรือชื่อผู้อนุมัติใน `.sdlc/**/*.md` คุณต้องแก้บรรทัดนั้นเอง |
+| ลำดับไฟล์และโค้ด | `spec.md` ต้องรอ `intent.md`, `plan.md` ต้องรอ `spec.md`, โค้ดต้องรอ `plan.md` (ยกเว้น `type: bugfix`) |
+| `.sdlc/ACTIVE` | สร้างแบบ `bugfix` ต้องยืนยันก่อน ห้ามเปลี่ยนหรือลบไฟล์ที่มีอยู่ |
+| คำสั่ง Bash | ปฏิเสธ push เข้า main/master และ `gh pr review --approve` ถามก่อน force push branch อื่น, `gh pr merge` และคำสั่ง deploy ที่พบบ่อย |
+| เริ่มเซสชัน | บอก Claude ว่างานไหนค้างอยู่ ขั้นไหน และ gate ถัดไป |
+
+สถานะต้องเป็น `สถานะ: Accepted` ตรงตัว จึงจะนับว่ายอมรับแล้ว
+
+ข้อจำกัด:
+
+- การเขียนไฟล์ผ่าน Bash (เช่น `sed -i` หรือ `>`) ข้าม gate ของไฟล์ได้
+- คำสั่งที่ซ่อนอยู่ใน script, alias หรือ `bash -c` ไม่ถูกตรวจ
+- ต้องมี `python3` ใน PATH ถ้าไม่มี หรือ hook ล้มเอง จะปล่อยผ่าน (fail open)
+- การติดตั้งแบบคัดลอก skill (วิธีที่ 2) ไม่ได้ hook
+- `git clean -X` ลบ `.sdlc/ACTIVE` ไปด้วย
+- ตรวจเฉพาะบรรทัดสถานะและชื่อผู้อนุมัติ Claude ยังแก้เนื้อหาของเอกสารที่ยอมรับแล้วได้
+- ต้องเปิดเซสชันที่ root ของโปรเจกต์ hook หา `.sdlc/ACTIVE` ที่นั่นเท่านั้น
+- `git merge` ในเครื่องไม่ถูกตรวจ
+- ไม่ใช่สิ่งทดแทน branch protection และสิทธิ์ของระบบ deploy
 
 ## ลูปทำงานอย่างไร
 
@@ -128,8 +154,32 @@ your-repo/
 1. ตกลงแม่แบบ `intent.md` ร่วมกัน แล้วให้ Product Owner ใช้จริง
 2. รัน `/init` ใน repo ตัด `CLAUDE.md` ที่ได้ให้เหลือแค่สิ่งจำเป็นวันแรก แล้วคอมมิต
 3. เลือกนโยบายหนึ่งข้อที่ทีมทำไม่สม่ำเสมอ แล้วเขียนเป็น skill
-4. ลิสต์ gate การอนุมัติที่ต้องคงไว้ แล้วทำแต่ละข้อเป็น hook
+4. ลิสต์ gate การอนุมัติที่ต้องคงไว้ ข้อที่ [hook ของปลั๊กอิน](#hook-บังคับ-gate) ยังไม่ครอบคลุม ให้ทำเป็น hook ของทีมเอง
 5. เริ่มเซสชันขนาน 2–3 เซสชันด้วย `claude --worktree <name>` และเพิ่มเฉพาะเมื่อการรีวิวยังตามทัน
+
+## ใช้ร่วมกับ pstack และ superpowers
+
+ใช้ `sdlc-mode` เป็นกรอบหลัก แล้วเรียก skill ของ pstack หรือ superpowers มาช่วยในแต่ละขั้น ไฟล์ส่งต่อและ gate ยังเป็นของ SDLC loop คำแนะนำนี้อิงจาก superpowers 7.0.2 และ pstack 0.9.161 ซึ่งต้องติดตั้งแยกเอง
+
+| ขั้น | superpowers | pstack | ผลลัพธ์ต้องลงที่ |
+|---|---|---|---|
+| 1 วางแผน | `superpowers:brainstorming` ช่วยถามจนเป้าหมายชัด แล้วหยุดที่ gate | `/pstack:how` ดูว่าระบบเดิมทำงานยังไง, `/pstack:why` ดูว่าทำไมถึงเป็นแบบนั้น | `intent.md` |
+| 2 ออกแบบ | `superpowers:brainstorming` (หยุดที่ gate ก่อนเข้า writing-plans) | `/pstack:architect` ร่างโครงสร้าง, `/pstack:arena` เทียบหลายแบบ, `/pstack:interrogate` ท้าทายแบบ | `spec.md` |
+| 3 เขียนโค้ด (แผน) | `superpowers:writing-plans` | `/pstack:architect` | `plan.md` |
+| 3 เขียนโค้ด (ลงมือ) | `superpowers:executing-plans`, `superpowers:subagent-driven-development`, `superpowers:using-git-worktrees` | `/pstack:poteto-mode` (playbook Feature หรือ Refactoring) | โค้ดใน branch |
+| 4 ทดสอบ | `superpowers:test-driven-development`, `superpowers:systematic-debugging`, `superpowers:verification-before-completion` | `/pstack:tdd`, `/pstack:create-verification-skill`, `/pstack:poteto-mode` (playbook Bug fix) | ผลเทสและหลักฐาน |
+| 5 ดีพลอย | `superpowers:requesting-code-review`, `superpowers:receiving-code-review`, `superpowers:finishing-a-development-branch` | `/pstack:interrogate`, `/pstack:blast-radius`, `/pstack:no-comments`, `/pstack:poteto-mode` (playbook Babysit) | PR |
+| 6 ดูแลระบบ | `superpowers:systematic-debugging` | `/pstack:why`, `/pstack:poteto-mode` (playbook Investigation) | `intent.md` ใบใหม่ |
+
+เมื่อ Claude ผิดเรื่องเดิมซ้ำ ใช้ `/pstack:correct` เพื่อเปลี่ยนบทเรียนเป็นการตรวจอัตโนมัติ
+
+### จุดที่ต้องระวัง
+
+- **ที่เก็บ spec และแผน** superpowers บันทึกไว้ที่ `docs/superpowers/` โดยปริยาย ให้สั่งตั้งแต่ตอนเรียกว่า "บันทึกเป็น `.sdlc/<slug>/spec.md`" หรือ `plan.md` ตามแม่แบบของ SDLC loop ไม่อย่างนั้น hook จะนับเป็นไฟล์โค้ดและปฏิเสธจนกว่าแผนจะได้รับการยอมรับ
+- **Merge ในเครื่อง** `finishing-a-development-branch` มีตัวเลือก merge เข้า main ในเครื่อง ซึ่ง hook ไม่ได้ตรวจ ให้เลือกตัวเลือกเปิด Pull Request
+- **ความเป็นอิสระของ poteto-mode** โหมดนี้ทำงานต่อโดยไม่ถาม ส่วน gate ของ SDLC loop ต้องรอคน ให้ยึด gate
+- **ลำดับ skill** ถ้า superpowers หรือ pstack จะเริ่มเขียนโค้ดก่อน `plan.md` ได้รับการยอมรับ ให้กลับมาทำขั้นที่ยังขาดก่อน
+- **Worktree** `.sdlc/ACTIVE` ไม่ถูกคอมมิต เซสชันใหม่จาก `claude --worktree` จึงยังไม่มี gate จนกว่าจะสร้างไฟล์นี้ ส่วน worktree ที่ subagent สร้างเอง ยังไม่ได้ทดสอบว่า gate ทำงานอย่างไร
 
 ## หลักการ (Principles)
 
@@ -163,9 +213,12 @@ sdlc-loop/
 │   └── marketplace.json          # รายการปลั๊กอินใน marketplace นี้
 ├── plugins/sdlc-loop/
 │   ├── .claude-plugin/plugin.json
+│   ├── hooks/hooks.json          # ผูก hook เข้ากับ Claude Code
+│   ├── scripts/sdlc_gate.py      # logic ของ gate
 │   └── skills/sdlc-mode/
 │       ├── SKILL.md              # router, principles, playbooks
 │       └── templates/            # แม่แบบ intent, spec, plan, review, bands, claude-rule
+├── tests/test_sdlc_gate.py       # python3 -m unittest discover -s tests
 ├── examples/.sdlc/export-csv/    # ตัวอย่างไฟล์ที่กรอกครบแล้ว
 ├── docs/sdlc-loop.svg
 └── .github/workflows/validate.yml
