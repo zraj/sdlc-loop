@@ -19,3 +19,5 @@ jobs:
         run: claude plugin validate . --strict
       - name: Validate plugin
         run: claude plugin validate ./plugins/sdlc-loop --strict
+      - name: Test hooks
+        run: python3 -m unittest discover -s tests -v
