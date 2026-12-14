@@ -1,0 +1,15 @@
+{
+  "name": "sdlc-loop-marketplace",
+  "description": "AI-native SDLC loop for Claude Code: Plan → Design → Code → Test → Deploy → Monitor, handed off through committed Markdown files.",
+  "owner": {
+    "name": "zraj",
+    "url": "https://github.com/zraj"
+  },
+  "plugins": [
+    {
+      "name": "sdlc-loop",
+      "source": "./plugins/sdlc-loop",
+      "description": "Router skill that runs work through a 6-stage AI-native SDLC loop with intent.md, spec.md, plan.md and CLAUDE.md handoffs and human gates."
+    }
+  ]
+}
