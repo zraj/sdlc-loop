@@ -1,2 +1,5 @@
 # Local tooling (not published)
 docs/make_loop_svg.py
+
+# sdlc-loop: active work item, one per checkout
+.sdlc/ACTIVE

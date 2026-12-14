@@ -6,7 +6,7 @@
 **Plan → Design → Build → Test → Deploy → Maintain, handed off through files committed to git.**
 
 [![Validate plugin](https://github.com/zraj/sdlc-loop/actions/workflows/validate.yml/badge.svg)](https://github.com/zraj/sdlc-loop/actions/workflows/validate.yml)
-![Version](https://img.shields.io/badge/version-1.1.0-534AB7)
+![Version](https://img.shields.io/badge/version-1.2.0-534AB7)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-0F6E56)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
@@ -80,7 +80,33 @@ Copy into a project's `.claude/skills/` instead to scope it to that project.
 
 Claude restates the goal, names the current stage, follows that stage's playbook, and stops at each gate for your approval.
 
-> The skill sets `disable-model-invocation: true`, so it only runs when you call it. Claude never switches this mode on by itself.
+> The skill sets `disable-model-invocation: true`, so Claude never switches this mode on by itself. The [hooks](#gate-hooks) act only in a project that has `.sdlc/ACTIVE`, which the mode creates when you call it. They stay on in later sessions until you delete that file.
+
+## Gate hooks
+
+A marketplace install enforces the main gates with hooks. You opt in per project with `.sdlc/ACTIVE` (two lines, `slug:` and `type: feature|bugfix`, not committed). Without that file every hook allows everything.
+
+| Hook | What it does |
+|---|---|
+| Approval | Denies Claude writing an `Accepted` / `Rejected` status or an approver name in `.sdlc/**/*.md`. You edit those lines yourself. |
+| Order and code | `spec.md` waits for `intent.md`, `plan.md` waits for `spec.md`, code waits for `plan.md` (except `type: bugfix`) |
+| `.sdlc/ACTIVE` | Asks before creating a `bugfix` one; blocks changing or removing an existing one |
+| Bash commands | Denies pushes to main/master and `gh pr review --approve`; asks before force-pushing other branches, `gh pr merge` and common deploy commands |
+| Session start | Tells Claude the active work item, its stage and the next gate |
+
+A document counts as accepted only when its line reads exactly `สถานะ: Accepted`.
+
+Limitations:
+
+- Writing files through Bash (`sed -i`, `>`) bypasses the file gates.
+- Commands hidden in scripts, aliases or `bash -c` are not inspected.
+- `python3` must be on PATH. Without it, or if a hook crashes, the action is allowed (fail open).
+- The copied-skill install (Option 2) gets no hooks.
+- `git clean -X` also removes `.sdlc/ACTIVE`.
+- Only the status and approver lines are protected. Claude can still edit the body of an accepted document.
+- Start the session at the project root. The hooks look for `.sdlc/ACTIVE` only there.
+- A local `git merge` is not checked.
+- This is not a substitute for branch protection or deploy permissions.
 
 ## How the loop works
 
@@ -116,8 +142,32 @@ The article recommends starting with the plays that need nothing else in place. 
 1. Agree on an `intent.md` template and have a product owner use it.
 2. Run `/init`, trim the generated `CLAUDE.md` to day-one essentials, and commit it.
 3. Pick one inconsistently enforced policy and encode it as a skill.
-4. List the approval gates that must survive and express each as a hook.
+4. List the approval gates that must survive. Add your own hooks for the ones the [plugin hooks](#gate-hooks) do not cover.
 5. Start with two or three parallel sessions via `claude --worktree <name>`, adding more only while review keeps up.
+
+## Using it with pstack and superpowers
+
+Keep `sdlc-mode` as the outer workflow and call pstack or superpowers skills inside a stage. The handoff files and gates stay with SDLC Loop. These suggestions are based on superpowers 7.0.2 and pstack 0.9.161, which you install separately.
+
+| Stage | superpowers | pstack | Result goes to |
+|---|---|---|---|
+| 1 Plan | `superpowers:brainstorming` to question the goal until it is clear, then stop at the gate | `/pstack:how` for how the system works today, `/pstack:why` for why it is that way | `intent.md` |
+| 2 Design | `superpowers:brainstorming` (stop at the gate before writing-plans) | `/pstack:architect` to sketch the shape, `/pstack:arena` to compare options, `/pstack:interrogate` to challenge the design | `spec.md` |
+| 3 Build (plan) | `superpowers:writing-plans` | `/pstack:architect` | `plan.md` |
+| 3 Build (code) | `superpowers:executing-plans`, `superpowers:subagent-driven-development`, `superpowers:using-git-worktrees` | `/pstack:poteto-mode` (Feature or Refactoring playbook) | Code on a branch |
+| 4 Test | `superpowers:test-driven-development`, `superpowers:systematic-debugging`, `superpowers:verification-before-completion` | `/pstack:tdd`, `/pstack:create-verification-skill`, `/pstack:poteto-mode` (Bug fix playbook) | Test output and evidence |
+| 5 Deploy | `superpowers:requesting-code-review`, `superpowers:receiving-code-review`, `superpowers:finishing-a-development-branch` | `/pstack:interrogate`, `/pstack:blast-radius`, `/pstack:no-comments`, `/pstack:poteto-mode` (Babysit playbook) | Pull request |
+| 6 Maintain | `superpowers:systematic-debugging` | `/pstack:why`, `/pstack:poteto-mode` (Investigation playbook) | A new `intent.md` |
+
+When Claude repeats a mistake, `/pstack:correct` turns the lesson into an automated check.
+
+### Watch out for
+
+- **Where specs and plans are saved.** superpowers writes to `docs/superpowers/` by default. When you call it, say "save this as `.sdlc/<slug>/spec.md`" (or `plan.md`) using the SDLC Loop template. Otherwise the hooks treat the file as code and deny it until the plan is accepted.
+- **Local merges.** `finishing-a-development-branch` offers to merge into main locally, which the hooks do not check. Choose the pull request option.
+- **poteto-mode autonomy.** poteto-mode keeps working without asking. SDLC Loop gates wait for a person. The gates win.
+- **Skill order.** If superpowers or pstack wants to write code before `plan.md` is accepted, finish the missing stage first.
+- **Worktrees.** `.sdlc/ACTIVE` is not committed, so a new `claude --worktree` session has no gates until you create the file. How the gates behave in worktrees that subagents create is untested.
 
 ## Principles
 
