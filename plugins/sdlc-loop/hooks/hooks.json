@@ -1,0 +1,21 @@
+{
+  "description": "Enforce sdlc-mode gates. Active only when the project has .sdlc/ACTIVE.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/sdlc_gate.py\"" }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/sdlc_gate.py\"" }
+        ]
+      }
+    ]
+  }
+}
