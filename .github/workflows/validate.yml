@@ -20,4 +20,4 @@ jobs:
       - name: Validate plugin
         run: claude plugin validate ./plugins/sdlc-loop --strict
       - name: Test hooks
-        run: python3 -m unittest discover -s tests -v
+        run: sh tests/test-gate.sh

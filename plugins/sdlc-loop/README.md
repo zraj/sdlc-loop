@@ -10,6 +10,6 @@ Install:
 
 Run it with `/sdlc-loop:sdlc-mode <task>`. The skill only runs when you call it.
 
-Hooks enforce the approval, order, code, push, merge and deploy gates, only in projects that have `.sdlc/ACTIVE` (created by the mode). They need `python3`, fail open without it, can be bypassed by Bash file writes, and do not replace branch protection.
+Hooks enforce the approval, order, code, push, merge and deploy gates, only in projects that have `.sdlc/ACTIVE` (created by the mode). They are `sh` and `awk` scripts (tested on macOS and Linux, not Windows), fail open if they cannot run, can be bypassed by Bash file writes, and do not replace branch protection.
 
 Full documentation, install steps and a worked example: see the [repository README](../../README.md).

@@ -112,7 +112,7 @@ Claude จะทวนเป้าหมาย บอกว่างานอย
 
 - การเขียนไฟล์ผ่าน Bash (เช่น `sed -i` หรือ `>`) ข้าม gate ของไฟล์ได้
 - คำสั่งที่ซ่อนอยู่ใน script, alias หรือ `bash -c` ไม่ถูกตรวจ
-- ต้องมี `python3` ใน PATH ถ้าไม่มี หรือ hook ล้มเอง จะปล่อยผ่าน (fail open)
+- hook เป็นสคริปต์ `sh` กับ `awk` ไม่ต้องติดตั้งอะไรเพิ่ม ทดสอบแล้วบน macOS และ Linux ส่วน Windows ยังไม่ได้ทดสอบ ถ้ารันไม่ได้หรือ hook ล้มเอง จะปล่อยผ่าน (fail open)
 - การติดตั้งแบบคัดลอก skill (วิธีที่ 2) ไม่ได้ hook
 - `git clean -X` ลบ `.sdlc/ACTIVE` ไปด้วย
 - ตรวจเฉพาะบรรทัดสถานะและชื่อผู้อนุมัติ Claude ยังแก้เนื้อหาของเอกสารที่ยอมรับแล้วได้
@@ -213,12 +213,11 @@ sdlc-loop/
 │   └── marketplace.json          # รายการปลั๊กอินใน marketplace นี้
 ├── plugins/sdlc-loop/
 │   ├── .claude-plugin/plugin.json
-│   ├── hooks/hooks.json          # ผูก hook เข้ากับ Claude Code
-│   ├── scripts/sdlc_gate.py      # logic ของ gate
+│   ├── hooks/                    # hooks.json, wrapper .sh และ logic ของ gate ใน .awk
 │   └── skills/sdlc-mode/
 │       ├── SKILL.md              # router, principles, playbooks
 │       └── templates/            # แม่แบบ intent, spec, plan, review, bands, claude-rule
-├── tests/test_sdlc_gate.py       # python3 -m unittest discover -s tests
+├── tests/test-gate.sh            # sh tests/test-gate.sh (ใช้ jq กับ git)
 ├── examples/.sdlc/export-csv/    # ตัวอย่างไฟล์ที่กรอกครบแล้ว
 ├── docs/sdlc-loop.svg
 └── .github/workflows/validate.yml
