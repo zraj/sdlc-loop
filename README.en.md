@@ -100,7 +100,7 @@ Limitations:
 
 - Writing files through Bash (`sed -i`, `>`) bypasses the file gates.
 - Commands hidden in scripts, aliases or `bash -c` are not inspected.
-- `python3` must be on PATH. Without it, or if a hook crashes, the action is allowed (fail open).
+- The hooks are `sh` and `awk` scripts, so there is nothing extra to install. They are tested on macOS and Linux; Windows is untested. If a hook cannot run or crashes, the action is allowed (fail open).
 - The copied-skill install (Option 2) gets no hooks.
 - `git clean -X` also removes `.sdlc/ACTIVE`.
 - Only the status and approver lines are protected. Claude can still edit the body of an accepted document.

@@ -17,11 +17,12 @@
 ## Before you open a pull request
 
 ```bash
+sh tests/test-gate.sh
 claude plugin validate . --strict
 claude plugin validate ./plugins/sdlc-loop --strict
 ```
 
-Both must end with `Validation passed`.
+The tests need `jq` and `git`, and must report `0 failed`. Both validations must end with `Validation passed`.
 
 ## Guidelines
 
