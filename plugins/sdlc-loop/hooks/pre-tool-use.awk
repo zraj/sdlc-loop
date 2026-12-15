@@ -205,12 +205,35 @@ function only_punct(word,    i) {
 
 function is_redirect(word) { return (index(word, "<") || index(word, ">")) && only_punct(word) }
 
-# ตัดเนื้อ heredoc ออก เพราะเป็นข้อมูล ไม่ใช่คำสั่ง (ส่วนที่เหลือของบรรทัดเปิดยังอยู่)
-function strip_heredocs(cmd,    n, L, i, j, k, line, from, at, tail, word, rest, quote, head, closed, out) {
+# บรรทัดนี้ต่อกับบรรทัดถัดไปไหม: จบด้วย \ ที่ไม่ได้ถูก escape และไม่อยู่ใน '' หรือ comment
+# QUOTE เป็นเครื่องหมายคำพูดที่ค้างมาจากบรรทัดก่อน ฟังก์ชันจะอัปเดตเมื่อบรรทัดจบจริง และตั้ง COMMENTED
+function continues(line,    i, len, c, quote) {
+  quote = QUOTE
+  COMMENTED = 0
+  len = length(line)
+  for (i = 1; i <= len; i++) {
+    if (match(substr(line, i, 512), "^[^\\\\\"\x27#]+")) { i += RLENGTH - 1; continue }
+    c = substr(line, i, 1)
+    if (quote == "\x27") { if (c == quote) quote = "" }
+    else if (c == "\\") { if (i == len) return 1; i++ }
+    else if (c == "#") { if (quote == "" && (i == 1 || index(" \t;|&()<>", substr(line, i - 1, 1)))) { COMMENTED = 1; break } }
+    else if (quote == "") quote = c
+    else if (c == quote) quote = ""
+  }
+  QUOTE = quote
+  return 0
+}
+
+# ต่อบรรทัดแบบเดียวกับ shell และตัดเนื้อ heredoc ออก เพราะเป็นข้อมูล ไม่ใช่คำสั่ง (ส่วนที่เหลือของบรรทัดเปิดยังอยู่)
+function logical_lines(cmd,    n, L, i, j, k, line, from, at, tail, word, rest, quote, head, closed, out) {
   n = split(cmd, L, "\n")
   out = ""
+  QUOTE = ""
   for (i = 1; i <= n; i++) {
     line = L[i]
+    while (continues(line) && i < n) line = substr(line, 1, length(line) - 1) L[++i]
+    # \ ท้าย comment ไม่ต่อบรรทัด ถ้าปล่อยไว้ ตัวแยกคำจะกิน newline ไปด้วย
+    if (COMMENTED) sub(/\\+$/, "", line)
     from = 1
     while ((at = index(substr(line, from), "<<")) > 0) {
       at += from - 1
@@ -474,13 +497,11 @@ function check_segment(has_active,    i, m, kept, operator, word, name, A, n, P,
     verdict("ask", "การ deploy ต้องมีชื่อผู้อนุมัติ release โปรดยืนยัน")
 }
 
-function check_bash(command,    has_active, P, n, T, i, token, operator, in_comment) {
+function check_bash(command,    has_active, n, T, i, token, operator, in_comment) {
   has_active = test_path("-e", ACTIVE_PATH)
   DIRECTORY = CWD
   BRANCH = ""
-  n = split(command, P, "\\\\\n")
-  for (i = 2; i <= n; i++) P[i] = " " P[i]
-  n = tokenize(strip_heredocs(join(P, n)), T)
+  n = tokenize(logical_lines(command), T)
   if (n < 0) return
   WN = 0
   in_comment = 0

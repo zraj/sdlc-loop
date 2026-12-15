@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows [Kee
 - Hooks are now POSIX `sh` and `awk` scripts in `hooks/`, laid out like pstack. `python3` is no longer needed. Tested on macOS and Linux; Windows is untested.
 - Tests are a shell script (`sh tests/test-gate.sh`) that uses `jq` and `git`.
 
+### Fixed
+- A command split with a trailing `\`, such as `git pu\` + `sh`, no longer slips past the Bash checks.
+
 ## [1.2.0] - 2026-12-14
 
 ### Added

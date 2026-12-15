@@ -218,6 +218,26 @@ check allow "gh pr review 3 --comment -b lgtm" "gh pr view 3" "npm run build" "k
 check ask "gh pr merge 3 --squash" "npm run deploy" "pnpm deploy" "yarn deploy" "kubectl -n prod apply -f x.yaml" \
   "terraform apply" "fly deploy" "vercel --prod" "npm test && fly deploy"
 
+# บรรทัดที่ต่อด้วย \ ต้องถูกอ่านแบบเดียวกับ shell
+on_branch main
+check deny 'git pu\
+sh origin main' 'git pu\
+sh' 'git push origin ma\
+in' 'echo a\\
+git push origin main' 'ls # note \
+git push origin main' 'cat <<EOF \
+&& git push origin main
+body
+EOF' "cat <<'EOF'
+don't
+EOF
+git pu\\
+sh origin main"
+check allow 'echo foo \
+git push origin main' 'git push \
+  origin feat/x' "echo 'a \\
+git push origin main'"
+
 # ---------- SessionStart ----------
 
 new session; activate; doc intent.md Accepted
