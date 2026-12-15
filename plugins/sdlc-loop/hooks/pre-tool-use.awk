@@ -206,25 +206,30 @@ function only_punct(word,    i) {
 function is_redirect(word) { return (index(word, "<") || index(word, ">")) && only_punct(word) }
 
 # บรรทัดนี้ต่อกับบรรทัดถัดไปไหม: จบด้วย \ ที่ไม่ได้ถูก escape และไม่อยู่ใน '' หรือ comment
-# QUOTE เป็นเครื่องหมายคำพูดที่ค้างมาจากบรรทัดก่อน ฟังก์ชันจะอัปเดตเมื่อบรรทัดจบจริง และตั้ง COMMENTED
-function continues(line,    i, len, c, quote) {
+# QUOTE เป็นเครื่องหมายคำพูดที่ค้างมาจากบรรทัดก่อน ฟังก์ชันจะอัปเดตเมื่อบรรทัดจบจริง
+# COMMENT_AT เป็นตำแหน่ง # ที่เริ่ม comment หรือ 0
+function continues(line,    i, len, c, quote, escaped) {
   quote = QUOTE
-  COMMENTED = 0
+  COMMENT_AT = 0
   len = length(line)
   for (i = 1; i <= len; i++) {
     if (match(substr(line, i, 512), "^[^\\\\\"\x27#]+")) { i += RLENGTH - 1; continue }
     c = substr(line, i, 1)
     if (quote == "\x27") { if (c == quote) quote = "" }
-    else if (c == "\\") { if (i == len) return 1; i++ }
-    else if (c == "#") { if (quote == "" && (i == 1 || index(" \t;|&()<>", substr(line, i - 1, 1)))) { COMMENTED = 1; break } }
-    else if (quote == "") quote = c
+    else if (c == "\\") { if (i == len) return 1; escaped = ++i }
+    else if (c == "#") {
+      if (quote == "" && (i == 1 || (i - 1 != escaped && index(" \t;|&(", substr(line, i - 1, 1))))) {
+        COMMENT_AT = i
+        break
+      }
+    } else if (quote == "") quote = c
     else if (c == quote) quote = ""
   }
   QUOTE = quote
   return 0
 }
 
-# ต่อบรรทัดแบบเดียวกับ shell และตัดเนื้อ heredoc ออก เพราะเป็นข้อมูล ไม่ใช่คำสั่ง (ส่วนที่เหลือของบรรทัดเปิดยังอยู่)
+# ต่อบรรทัดแบบเดียวกับ shell แล้วตัด comment และเนื้อ heredoc ออก เพราะไม่ใช่คำสั่ง (ส่วนที่เหลือของบรรทัดเปิดยังอยู่)
 function logical_lines(cmd,    n, L, i, j, k, line, from, at, tail, word, rest, quote, head, closed, out) {
   n = split(cmd, L, "\n")
   out = ""
@@ -232,8 +237,7 @@ function logical_lines(cmd,    n, L, i, j, k, line, from, at, tail, word, rest, 
   for (i = 1; i <= n; i++) {
     line = L[i]
     while (continues(line) && i < n) line = substr(line, 1, length(line) - 1) L[++i]
-    # \ ท้าย comment ไม่ต่อบรรทัด ถ้าปล่อยไว้ ตัวแยกคำจะกิน newline ไปด้วย
-    if (COMMENTED) sub(/\\+$/, "", line)
+    if (COMMENT_AT) line = substr(line, 1, COMMENT_AT - 1)
     from = 1
     while ((at = index(substr(line, from), "<<")) > 0) {
       at += from - 1
@@ -497,24 +501,19 @@ function check_segment(has_active,    i, m, kept, operator, word, name, A, n, P,
     verdict("ask", "การ deploy ต้องมีชื่อผู้อนุมัติ release โปรดยืนยัน")
 }
 
-function check_bash(command,    has_active, n, T, i, token, operator, in_comment) {
+function check_bash(command,    has_active, n, T, i, token) {
   has_active = test_path("-e", ACTIVE_PATH)
   DIRECTORY = CWD
   BRANCH = ""
   n = tokenize(logical_lines(command), T)
   if (n < 0) return
   WN = 0
-  in_comment = 0
   for (i = 1; i <= n; i++) {
     token = T[i]
-    operator = token != "" && only_punct(token)
-    if (operator && index(token, "\n")) in_comment = 0
-    if (in_comment) continue
-    if (operator && !index(token, "<") && !index(token, ">")) {
+    if (token != "" && only_punct(token) && !index(token, "<") && !index(token, ">")) {
       if (WN) check_segment(has_active)
       WN = 0
-    } else if (substr(token, 1, 1) == "#") in_comment = 1
-    else W[++WN] = token
+    } else W[++WN] = token
   }
   if (WN) check_segment(has_active)
 }

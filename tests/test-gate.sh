@@ -238,6 +238,14 @@ git push origin main' 'git push \
   origin feat/x' "echo 'a \\
 git push origin main'"
 
+# comment ไม่ใช่คำสั่ง และเครื่องหมายคำพูดใน comment ต้องไม่ปิดการตรวจ
+on_branch main
+check deny "git push origin main # don't" "ls # it's fine
+git push origin main" 'echo "#x"; git push origin main' 'echo a\ #b; git push origin main' 'ls # see <<EOF
+git push origin main
+EOF'
+check allow "ls # don't; git push origin main" 'echo "a # b" # git push origin main' 'echo ${#x} $# a#b'
+
 # ---------- SessionStart ----------
 
 new session; activate; doc intent.md Accepted

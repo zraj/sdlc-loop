@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 - A command split with a trailing `\`, such as `git pu\` + `sh`, no longer slips past the Bash checks.
+- A quote or `<<` inside a comment, or a quoted `#`, no longer hides a command from the Bash checks.
 
 ## [1.2.0] - 2026-12-14
 
